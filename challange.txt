@@ -1,0 +1,494 @@
+Session Overview¶
+Duration: 4 hours Track: Senior Engineer Focus: OWASP Top 10, OAuth2/SAML, security architecture, penetration testing
+
+Learning Objectives¶
+By the end of this session, participants will be able to:
+
+Identify and remediate OWASP Top 10 vulnerabilities
+Implement OAuth2 and SAML authentication flows
+Design secure system architectures
+Conduct basic penetration testing
+Create security audit documentation
+Session Agenda¶
+Hour 1: Security Fundamentals (60 min)¶
+Time	Activity	Description
+0:00-0:15	Introduction	Session goals, Month 3 review
+0:15-0:35	Lecture	OWASP Top 10 deep dive
+0:35-0:50	Demo	Vulnerability demonstration
+0:50-1:00	Q&A	Clarifications
+Hour 2: Authentication & Authorization (60 min)¶
+Time	Activity	Description
+1:00-1:20	Lecture	OAuth2 and SAML flows
+1:20-1:40	Workshop	Implement OAuth2 flow
+1:40-1:55	Discussion	Identity federation patterns
+1:55-2:00	Break	
+Hour 3: Security Implementation (60 min)¶
+Time	Activity	Description
+2:00-2:10	Setup	Access vulnerable application
+2:10-2:50	Challenge	Find and fix vulnerabilities
+2:50-3:00	Checkpoint	Progress review
+Hour 4: Penetration Testing & Review (60 min)¶
+Time	Activity	Description
+3:00-3:20	Workshop	Basic penetration testing
+3:20-3:45	Presentations	Present security audit findings
+3:45-4:00	Wrap-up	Feedback, offline milestones
+Key Concepts¶
+OWASP Top 10 (2021)¶
+#	Vulnerability	Prevention
+A01	Broken Access Control	RBAC, deny by default
+A02	Cryptographic Failures	TLS, strong encryption
+A03	Injection	Parameterized queries
+A04	Insecure Design	Threat modeling
+A05	Security Misconfiguration	Hardening, automation
+A06	Vulnerable Components	Dependency scanning
+A07	Auth Failures	MFA, secure session
+A08	Software Integrity Failures	Code signing, CI/CD security
+A09	Logging Failures	Comprehensive audit logs
+A10	SSRF	Input validation, allowlists
+OAuth2 Flows¶
+Flow	Use Case	Security Level
+Authorization Code	Web apps	High
+Authorization Code + PKCE	Mobile/SPA	High
+Client Credentials	Service-to-service	Medium
+Device Code	Limited input devices	Medium
+Security Architecture Principles¶
+Defense in Depth - Multiple security layers
+Least Privilege - Minimal required access
+Zero Trust - Never trust, always verify
+Fail Secure - Default to deny on failure
+Separation of Duties - No single point of compromise
+Pre-Session Requirements¶
+Technical Setup¶
+OWASP ZAP or Burp Suite Community
+Docker for vulnerable app deployment
+JWT.io for token inspection
+OpenSSL for certificate operations
+HTTP client (Postman/Insomnia)
+Pre-Reading¶
+OWASP Top 10 documentation
+OAuth 2.0 RFC 6749
+"Web Application Security" by Andrew Hoffman
+Resources¶
+Required Reading¶
+OWASP Testing Guide
+OAuth 2.0 Security Best Current Practice
+Tools¶
+OWASP ZAP: https://www.zaproxy.org
+Burp Suite: https://portswigger.net/burp
+OWASP Dependency-Check
+Snyk for dependency scanning
+Reference Materials¶
+NIST Cybersecurity Framework
+CIS Benchmarks
+Assessment Preview¶
+Participants will be evaluated on: - Security audit report (25%) - OWASP vulnerability fixes (25%) - Penetration testing results (25%) - Security checklist creation (25%)
+
+Facilitator Notes¶
+Common Pitfalls¶
+Relying solely on client-side validation
+Storing secrets in code/config
+Improper error messages exposing internals
+Missing rate limiting on auth endpoints
+Discussion Prompts¶
+"How do you balance security with user experience?"
+"What's your approach to security in CI/CD pipelines?"
+"How do you handle security incidents?"
+
+
+
+
+Challenge Overview¶
+You are given an e-commerce application with multiple security vulnerabilities. Conduct a comprehensive security audit, fix critical vulnerabilities, and create security documentation.
+
+Time Allocation: 3 hours (during session) Difficulty: Advanced
+
+Starting Point¶
+Application Profile¶
+Type: E-commerce platform with user accounts
+Stack: Node.js/Express + PostgreSQL + React
+Known Vulnerabilities: At least 8 OWASP Top 10 issues
+Authentication: Basic JWT implementation (flawed)
+Intentional Vulnerabilities (to discover)¶
+SQL injection in search
+XSS in product reviews
+Broken access control on order endpoints
+Insecure direct object references
+Missing rate limiting
+Weak password policy
+Session fixation vulnerability
+Information disclosure in errors
+Technical Constraints¶
+Document all findings before fixing
+Maintain application functionality
+Create security test cases
+Follow responsible disclosure format
+Deliverables¶
+1. Security Audit Report (25 points)¶
+File: {your-name}-month4-audit.md
+
+Required Sections:
+
+
+# Security Audit Report
+
+## Executive Summary
+- Audit scope and methodology
+- Critical findings summary
+- Risk assessment matrix
+
+## Methodology
+- Tools used
+- Testing approach
+- Limitations
+
+## Findings
+
+### CRITICAL Vulnerabilities
+
+#### Finding 1: [Vulnerability Name]
+- **Category:** [OWASP Top 10 Category]
+- **CVSS Score:** [X.X]
+- **Affected Component:** [Location]
+- **Description:** [Detailed description]
+- **Proof of Concept:**
+  ```
+  [Steps to reproduce]
+  ```
+- **Impact:** [Business/technical impact]
+- **Recommendation:** [Fix approach]
+
+### HIGH Vulnerabilities
+[Same format...]
+
+### MEDIUM Vulnerabilities
+[Same format...]
+
+### LOW/Informational
+[Same format...]
+
+## Risk Matrix
+| Finding | Likelihood | Impact | Risk Level |
+|---------|------------|--------|------------|
+| ... | High/Med/Low | High/Med/Low | Critical/High/Med/Low |
+
+## Compliance Gaps
+- PCI DSS considerations
+- GDPR implications
+- SOC 2 relevance
+Evaluation Criteria: - Finding completeness (5 pts) - CVSS accuracy (5 pts) - POC quality (5 pts) - Recommendation clarity (5 pts) - Report professionalism (5 pts)
+
+2. Fixed OWASP Vulnerabilities (25 points)¶
+File: {your-name}-month4-fixes/ (repository)
+
+Required Fixes (minimum 6):
+
+Vulnerability	Fix Pattern
+SQL Injection	Parameterized queries
+XSS	Output encoding, CSP
+Broken Access Control	RBAC implementation
+IDOR	Authorization checks
+Security Misconfiguration	Secure headers
+Authentication Failure	Secure session management
+Documentation Format per Fix:
+
+
+## Fix: [Vulnerability Name]
+
+### Original Vulnerable Code
+```[language]
+// Vulnerable code
+Fixed Code¶
+```[language] // Secure code
+
+
+### Test Cases
+```[language]
+// Security test demonstrating fix
+Verification¶
+Manual testing passed
+Automated test added
+No functionality regression
+
+**Code Requirements:**
+- [ ] Parameterized queries for all DB operations
+- [ ] Input validation on all user inputs
+- [ ] Output encoding for all rendered content
+- [ ] Authorization checks on all sensitive endpoints
+- [ ] Secure session configuration
+- [ ] Security headers implemented
+
+**Evaluation Criteria:**
+- Number of fixes (5 pts)
+- Fix quality/correctness (5 pts)
+- Test coverage (5 pts)
+- No new vulnerabilities introduced (5 pts)
+- Documentation quality (5 pts)
+
+---
+
+### 3. Penetration Testing Results (25 points)
+
+**File:** `{your-name}-month4-pentest.md`
+
+**Required Content:**
+
+```markdown
+# Penetration Testing Report
+
+## Test Scope
+- Application: [Name]
+- Testing Period: [Date/Time]
+- Testing Type: Gray box
+- Tester: [Your name]
+
+## Testing Methodology
+- Reconnaissance
+- Scanning
+- Vulnerability Assessment
+- Exploitation
+- Post-Exploitation
+
+## Tools Used
+| Tool | Purpose |
+|------|---------|
+| OWASP ZAP | Automated scanning |
+| Burp Suite | Manual testing |
+| sqlmap | SQL injection testing |
+| ... | ... |
+
+## Reconnaissance Findings
+- Technology stack identified
+- Entry points discovered
+- Authentication mechanisms
+
+## Vulnerability Scan Results
+### Automated Scan Summary
+| Severity | Count |
+|----------|-------|
+| Critical | X |
+| High | X |
+| Medium | X |
+| Low | X |
+
+### False Positive Analysis
+[Which findings were false positives and why]
+
+## Manual Testing Results
+
+### Authentication Testing
+| Test | Result | Notes |
+|------|--------|-------|
+| Brute force protection | Fail | No rate limiting |
+| Session management | Fail | No session timeout |
+| Password policy | Fail | Weak requirements |
+
+### Authorization Testing
+| Test | Result | Notes |
+|------|--------|-------|
+| Horizontal privilege escalation | Fail | IDOR present |
+| Vertical privilege escalation | Pass | Role checks work |
+
+### Input Validation Testing
+| Test | Result | Notes |
+|------|--------|-------|
+| SQL injection | Fail | Search vulnerable |
+| XSS | Fail | Reviews vulnerable |
+| Command injection | Pass | Not vulnerable |
+
+## Exploitation Evidence
+[Screenshots/logs of successful exploits]
+
+## Risk Assessment
+[Overall security posture assessment]
+Required Tests: - [ ] Authentication bypass attempts - [ ] Authorization boundary testing - [ ] Input validation testing (SQLi, XSS, etc.) - [ ] Session management testing - [ ] Business logic testing - [ ] API security testing
+
+Evaluation Criteria: - Methodology thoroughness (5 pts) - Testing coverage (5 pts) - Documentation quality (5 pts) - Evidence quality (5 pts) - Risk assessment accuracy (5 pts)
+
+4. Security Checklist (25 points)¶
+File: {your-name}-month4-checklist.md
+
+Required Content:
+
+
+# Application Security Checklist
+
+## Purpose
+Reusable security checklist for development teams.
+
+## Pre-Development
+- [ ] Threat modeling completed
+- [ ] Security requirements documented
+- [ ] Secure design review conducted
+- [ ] Third-party dependencies reviewed
+
+## Authentication
+- [ ] Password minimum 12 characters
+- [ ] Password complexity enforced
+- [ ] Account lockout after 5 failed attempts
+- [ ] MFA available for sensitive operations
+- [ ] Secure password reset flow
+- [ ] Session timeout implemented (30 min)
+- [ ] Session invalidation on logout
+- [ ] Secure session storage (httpOnly, secure, sameSite)
+
+## Authorization
+- [ ] Deny by default
+- [ ] Role-based access control
+- [ ] Object-level authorization checks
+- [ ] API endpoint authorization verified
+- [ ] Sensitive operations require re-authentication
+
+## Input Validation
+- [ ] All user input validated server-side
+- [ ] Input type checking
+- [ ] Input length limits
+- [ ] Allowlist validation where possible
+- [ ] File upload restrictions
+
+## Output Encoding
+- [ ] HTML encoding for web output
+- [ ] URL encoding for URL parameters
+- [ ] JavaScript encoding for JS contexts
+- [ ] CSS encoding for style contexts
+- [ ] SQL parameterization
+
+## Data Protection
+- [ ] Sensitive data encrypted at rest (AES-256)
+- [ ] TLS 1.2+ for data in transit
+- [ ] No sensitive data in URLs
+- [ ] No sensitive data in logs
+- [ ] PII handling documented
+
+## Security Headers
+- [ ] Content-Security-Policy
+- [ ] X-Content-Type-Options: nosniff
+- [ ] X-Frame-Options: DENY
+- [ ] Strict-Transport-Security
+- [ ] X-XSS-Protection (legacy browsers)
+- [ ] Referrer-Policy
+
+## Error Handling
+- [ ] Generic error messages to users
+- [ ] Detailed errors logged securely
+- [ ] No stack traces in production
+- [ ] Proper exception handling
+
+## Logging & Monitoring
+- [ ] Authentication events logged
+- [ ] Authorization failures logged
+- [ ] Input validation failures logged
+- [ ] Log injection prevented
+- [ ] Alerts for suspicious activity
+
+## API Security
+- [ ] Rate limiting implemented
+- [ ] API authentication required
+- [ ] API versioning in place
+- [ ] Request/response validation
+- [ ] CORS properly configured
+
+## Deployment
+- [ ] Security configurations automated
+- [ ] Secrets managed securely
+- [ ] Dependencies scanned
+- [ ] Container images scanned
+- [ ] Production hardening checklist
+
+## Compliance
+- [ ] OWASP Top 10 addressed
+- [ ] Industry-specific requirements (PCI, HIPAA)
+- [ ] Privacy requirements (GDPR, CCPA)
+- [ ] Regular security assessments scheduled
+Evaluation Criteria: - Comprehensiveness (5 pts) - Practicality (5 pts) - Organization (5 pts) - Actionable items (5 pts) - Industry alignment (5 pts)
+
+Submission Guidelines¶
+File Naming Convention¶
+
+{your-name}-month4-audit.md
+{your-name}-month4-fixes/  (zipped repository)
+{your-name}-month4-pentest.md
+{your-name}-month4-checklist.md
+Submission Checklist¶
+Security audit report complete
+At least 6 vulnerabilities fixed
+Penetration testing results documented
+Security checklist created
+All files follow naming convention
+Scoring Guide¶
+Grade	Score	Description
+Exceptional	90-100	Comprehensive audit, all critical fixes
+Proficient	75-89	Good coverage, solid fixes
+Developing	60-74	Basic coverage, some gaps
+Beginning	<60	Incomplete, major gaps
+Passing Score: 75%
+
+Hints and Tips¶
+SQL Injection Fix¶
+
+// Vulnerable
+const query = `SELECT * FROM products WHERE name LIKE '%${search}%'`;
+
+// Fixed
+const query = 'SELECT * FROM products WHERE name LIKE $1';
+const values = [`%${search}%`];
+const result = await pool.query(query, values);
+XSS Prevention¶
+
+// Install DOMPurify
+import DOMPurify from 'dompurify';
+
+// Sanitize user content
+const safeHTML = DOMPurify.sanitize(userInput);
+
+// Set CSP header
+app.use((req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+  );
+  next();
+});
+IDOR Prevention¶
+
+// Vulnerable
+app.get('/orders/:orderId', async (req, res) => {
+  const order = await Order.findById(req.params.orderId);
+  res.json(order);
+});
+
+// Fixed
+app.get('/orders/:orderId', async (req, res) => {
+  const order = await Order.findOne({
+    _id: req.params.orderId,
+    userId: req.user.id  // Authorization check
+  });
+  if (!order) return res.status(404).json({ error: 'Not found' });
+  res.json(order);
+});
+Security Headers¶
+
+const helmet = require('helmet');
+
+app.use(helmet());
+app.use(helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"],
+    scriptSrc: ["'self'"],
+    styleSrc: ["'self'", "'unsafe-inline'"],
+    imgSrc: ["'self'", "data:", "https:"],
+    connectSrc: ["'self'"],
+    fontSrc: ["'self'"],
+    objectSrc: ["'none'"],
+    mediaSrc: ["'self'"],
+    frameSrc: ["'none'"],
+  },
+}));
+Offline Milestones (Before Month 5)¶
+Complete these before the next session:
+
+Implement OAuth2 with external provider
+Set up SAST in CI/CD pipeline
+Configure DAST scanning
+Create incident response plan
+Implement security logging to SIEM
+Complete OWASP Security Champion training
