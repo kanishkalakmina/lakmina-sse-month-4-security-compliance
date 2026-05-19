@@ -3,7 +3,7 @@ import axios from 'axios';
 import { createRoot } from 'react-dom/client';
 import './App.css';
 
-const API_URL = 'http://localhost:5000';
+const API_URL = 'http://localhost:5001';
 
 function App() {
   const [email, setEmail] = useState('user1@test.com');
@@ -230,7 +230,7 @@ function App() {
             <div key={review.id} className="review">
               <p><b>{review.email}</b></p>
 
-              <div dangerouslySetInnerHTML={{ __html: review.content }} />
+              <div className="review-content">{review.content}</div>
             </div>
           ))}
         </div>
